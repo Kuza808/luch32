@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.luch.controller.CheckoutController"
+            style="-fx-background-color: #FFFBF5;">
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;">
+            <Label text="ОФОРМЛЕНИЕ ЗАКАЗА" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #5E5240;"/>
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                <Label text="ИТОГО К ОПЛАТЕ:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="orderTotalLabel" text="0.00 ₽" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #C61C47;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="АДРЕС ДОСТАВКИ:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="deliveryAddressField" promptText="Введите адрес доставки" style="-fx-padding: 10; -fx-font-size: 12; -fx-border-color: #E8D8C8;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="НОМЕР ТЕЛЕФОНА:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="phoneField" promptText="+7 (999) 123-45-67" style="-fx-padding: 10; -fx-font-size: 12; -fx-border-color: #E8D8C8;"/>
+            </VBox>
+            <VBox spacing="8">
+                <Label text="СПОСОБ ОПЛАТЫ:" style="-fx-font-weight: bold;"/>
+                <RadioButton fx:id="cashPaymentRadio" text="💵 Наличные при доставке"/>
+                <RadioButton fx:id="cardPaymentRadio" text="💳 Оплата картой"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="СПЕЦИАЛЬНЫЕ ПОЖЕЛАНИЯ (необязательно):" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="specialRequestsArea" prefHeight="80" wrapText="true" promptText="Например: без острого, без лука и т.д." style="-fx-padding: 10; -fx-font-size: 12; -fx-border-color: #E8D8C8;"/>
+            </VBox>
+            <VBox spacing="5" style="-fx-padding: 10; -fx-background-color: #E8F5E9; -fx-border-radius: 5;">
+                <Label text="✓ Курьер прибудет в течение 30-40 минут" style="-fx-font-size: 12; -fx-text-fill: #4CAF50; -fx-font-weight: bold;"/>
+                <Label text="✓ Бесплатная доставка при заказе от 500 ₽" style="-fx-font-size: 12; -fx-text-fill: #4CAF50;"/>
+            </VBox>
+            <HBox spacing="15" alignment="CENTER">
+                <Button fx:id="checkoutButton" text="✓ ЗАВЕРШИТЬ ЗАКАЗ" prefWidth="200" style="-fx-padding: 12; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;"/>
+                <Button text="✕ ОТМЕНА" prefWidth="150" onAction="#handleCancel" style="-fx-padding: 12; -fx-font-size: 14; -fx-background-color: #f44336; -fx-text-fill: white; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

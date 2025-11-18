@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.luch.controller.MainController"
+            style="-fx-background-color: #FFFBF5;">
+
+    <!-- TOP: Панель инструментов -->
+    <top>
+        <HBox spacing="20" style="-fx-padding: 15; -fx-background-color: #5E5240; -fx-border-color: #E8D8C8; -fx-border-width: 0 0 2 0;" alignment="CENTER_LEFT">
+            <Label text="🍽 РЕСТОРАН 'ЛУЧ'" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #FFFBF5;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userInfoLabel" style="-fx-font-size: 12; -fx-text-fill: #FFFBF5;"/>
+            <Button fx:id="logoutButton" text="Выход" style="-fx-padding: 8 15; -fx-background-color: #f44336; -fx-text-fill: white; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Основной контент -->
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" style="-fx-font-size: 12;">
+
+            <!-- Вкладка: МЕНЮ -->
+            <Tab text="🍽 МЕНЮ" closable="false">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="10" style="-fx-padding: 10; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                        <Label text="Категория:" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="categoryFilter" prefWidth="150" style="-fx-font-size: 12;"/>
+                        <Label text="Поиск:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="searchField" prefWidth="200" promptText="Введите название блюда..." style="-fx-font-size: 12;"/>
+                        <Button fx:id="searchButton" text="🔍 Поиск" style="-fx-padding: 6 12; -fx-background-color: #208080; -fx-text-fill: white; -fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                        <TilePane fx:id="menuContainer" prefColumns="4" hgap="15" vgap="15" style="-fx-padding: 10; -fx-alignment: TOP_LEFT;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: ЗАКАЗ -->
+            <Tab text="🛒 ЗАКАЗ" closable="false">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox spacing="20" style="-fx-padding: 10; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                        <Label fx:id="itemsCountLabel" text="Товаров: 0" style="-fx-font-size: 12;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="orderTotalLabel" text="Итого: 0.00 ₽" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #C61C47;"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                        <VBox fx:id="orderItemsContainer" spacing="10" style="-fx-padding: 10;"/>
+                    </ScrollPane>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button fx:id="checkoutButton" text="✓ ОФОРМИТЬ ЗАКАЗ" prefWidth="200" style="-fx-padding: 12; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;"/>
+                        <Button fx:id="clearOrderButton" text="✕ ОЧИСТИТЬ" prefWidth="150" style="-fx-padding: 12; -fx-font-size: 13; -fx-background-color: #f44336; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: БРОНИРОВАНИЕ -->
+            <Tab text="📅 БРОНИРОВАНИЕ" closable="false">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                        <Label text="ЗАБРОНИРОВАТЬ СТОЛИК" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                        <GridPane hgap="15" vgap="10">
+                            <Label text="Дата:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                            <DatePicker fx:id="bookingDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+                            <Label text="Время:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="timeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+                            <Label text="Гостей:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="guestsComboBox" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200"/>
+                            <Label text="Тип стола:" GridPane.columnIndex="0" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="tableTypeComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200"/>
+                            <Label text="Пожелания:" GridPane.columnIndex="0" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="bookingRequestsArea" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="200" prefHeight="80" wrapText="true"/>
+                        </GridPane>
+                        <Button fx:id="bookButton" text="✓ ЗАБРОНИРОВАТЬ" prefWidth="150" style="-fx-padding: 10; -fx-font-size: 12; -fx-font-weight: bold; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </VBox>
+                    <Label text="ИСТОРИЯ БРОНИРОВАНИЙ" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                        <VBox fx:id="bookingsHistoryContainer" spacing="10" style="-fx-padding: 10;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: ПРОФИЛЬ -->
+            <Tab text="👤 ПРОФИЛЬ" closable="false">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <VBox spacing="8" style="-fx-padding: 15; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                        <Label text="ДАННЫЕ ПРОФИЛЯ" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                        <Label fx:id="profileNameLabel" style="-fx-font-size: 12;"/>
+                        <Label fx:id="profileEmailLabel" style="-fx-font-size: 12;"/>
+                        <Label fx:id="profilePhoneLabel" style="-fx-font-size: 12;"/>
+                        <Label fx:id="profileAddressLabel" style="-fx-font-size: 12;"/>
+                        <Button fx:id="editProfileButton" text="✎ РЕДАКТИРОВАТЬ" prefWidth="150" style="-fx-padding: 8 15; -fx-background-color: #208080; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </VBox>
+                    <Label text="❤ ИЗБРАННЫЕ БЛЮДА" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                        <VBox fx:id="favoriteDishesContainer" spacing="10" style="-fx-padding: 10;"/>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: АДМИНИСТРАТОР -->
+            <Tab fx:id="adminTab" text="⚙ АДМИНИСТРАТОР" closable="false">
+                <TabPane tabClosingPolicy="UNAVAILABLE" fx:id="adminTabPane" style="-fx-font-size: 11;">
+                    <Tab text="Управление блюдами" closable="false">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                                <Label text="ДОБАВИТЬ НОВОЕ БЛЮДО" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+                                <GridPane hgap="10" vgap="8">
+                                    <Label text="Название:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                    <TextField fx:id="dishNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+                                    <Label text="Описание:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                    <TextField fx:id="dishDescField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+                                    <Label text="Цена:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                    <TextField fx:id="dishPriceField" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250" promptText="0.00"/>
+                                    <Label text="Категория:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                    <ComboBox fx:id="dishCategoryCombo" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250"/>
+                                    <Label text="Калории:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                    <TextField fx:id="dishCaloriesField" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="250" promptText="0.0"/>
+                                </GridPane>
+                                <Button fx:id="addDishButton" text="✓ ДОБАВИТЬ БЛЮДО" prefWidth="150" style="-fx-padding: 8; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;"/>
+                            </VBox>
+                            <Label text="СПИСОК ВСЕХ БЛЮД" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                                <VBox fx:id="adminDishesListContainer" spacing="8" style="-fx-padding: 10;"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Управление категориями" closable="false">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #F5F5F5; -fx-border-radius: 5;">
+                                <Label text="ДОБАВИТЬ НОВУЮ КАТЕГОРИЮ" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+                                <HBox spacing="10">
+                                    <TextField fx:id="categoryNameField" promptText="Название категории" prefWidth="250"/>
+                                    <Button fx:id="addCategoryButton" text="✓ ДОБАВИТЬ" style="-fx-padding: 8 15; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-cursor: hand;"/>
+                                </HBox>
+                            </VBox>
+                            <Label text="СПИСОК КАТЕГОРИЙ" style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                                <VBox fx:id="categoriesListContainer" spacing="5" style="-fx-padding: 10;"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Управление бронированиями" closable="false">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <Label text="СПИСОК БРОНИРОВАНИЙ" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;">
+                                <VBox fx:id="adminBookingsContainer" spacing="10" style="-fx-padding: 10;"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

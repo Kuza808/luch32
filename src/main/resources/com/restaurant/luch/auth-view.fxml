@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurant.luch.controller.AuthController"
+            style="-fx-background-color: #FFFBF5;">
+
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 40;">
+
+            <!-- Заголовок -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="РЕСТОРАН 'ЛУЧ'"
+                       style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #5E5240;"/>
+                <Label text="Онлайн бронирование и доставка"
+                       style="-fx-font-size: 14; -fx-text-fill: #999;"/>
+            </VBox>
+
+            <!-- TabPane с вкладками -->
+            <TabPane fx:id="authTabPane" tabClosingPolicy="UNAVAILABLE" style="-fx-font-size: 12;">
+
+                <!-- Вкладка: ВХОД -->
+                <Tab text="Вход" closable="false">
+                    <VBox spacing="15" style="-fx-padding: 30;" alignment="CENTER">
+
+                        <HBox alignment="CENTER">
+                            <TextField fx:id="loginEmailField"
+                                       promptText="Электронная почта"
+                                       prefWidth="300"
+                                       style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+                        </HBox>
+
+                        <HBox alignment="CENTER">
+                            <PasswordField fx:id="loginPasswordField"
+                                           promptText="Пароль"
+                                           prefWidth="300"
+                                           style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+                        </HBox>
+
+                        <Label fx:id="loginErrorLabel"
+                               text="Ошибка входа"
+                               style="-fx-text-fill: #f44336; -fx-font-size: 12;"
+                               visible="false"/>
+
+                        <Button fx:id="loginButton"
+                                text="ВОЙТИ"
+                                onAction="#handleLogin"
+                                prefWidth="300"
+                                style="-fx-padding: 12; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-color: #208080; -fx-text-fill: white; -fx-cursor: hand; -fx-border-radius: 5;"/>
+
+                    </VBox>
+                </Tab>
+
+                <!-- Вкладка: РЕГИСТРАЦИЯ -->
+                <Tab text="Регистрация" closable="false">
+                    <VBox spacing="12" style="-fx-padding: 30;" alignment="TOP_CENTER">
+
+                        <TextField fx:id="regNameField"
+                                   promptText="Ваше имя"
+                                   prefWidth="300"
+                                   style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <TextField fx:id="regEmailField"
+                                   promptText="Электронная почта"
+                                   prefWidth="300"
+                                   style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <PasswordField fx:id="regPasswordField"
+                                       promptText="Пароль (минимум 6 символов)"
+                                       prefWidth="300"
+                                       style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <PasswordField fx:id="regPasswordConfirmField"
+                                       promptText="Подтвердите пароль"
+                                       prefWidth="300"
+                                       style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <TextField fx:id="regPhoneField"
+                                   promptText="Номер телефона"
+                                   prefWidth="300"
+                                   style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <TextField fx:id="regAddressField"
+                                   promptText="Адрес доставки"
+                                   prefWidth="300"
+                                   style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 5; -fx-border-color: #E8D8C8;"/>
+
+                        <Label fx:id="regErrorLabel"
+                               text="Ошибка регистрации"
+                               style="-fx-text-fill: #f44336; -fx-font-size: 12;"
+                               visible="false"/>
+
+                        <Button fx:id="registerButton"
+                                text="ЗАРЕГИСТРИРОВАТЬСЯ"
+                                onAction="#handleRegister"
+                                prefWidth="300"
+                                style="-fx-padding: 12; -fx-font-size: 14; -fx-font-weight: bold; -fx-background-color: #208080; -fx-text-fill: white; -fx-cursor: hand; -fx-border-radius: 5;"/>
+
+                    </VBox>
+                </Tab>
+
+            </TabPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>
